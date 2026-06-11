@@ -14,7 +14,7 @@ jobs:
     uses: shahhenshah/groq-review-bot/.github/workflows/review.yml@main
     secrets:
       groq_api_key: ${{ secrets.GROQ_API_KEY }}
-      # 중앙 groq-review-bot 레포가 private이면 아래 secret도 설정하세요.
+      # If the central groq-review-bot repository is private, configure this secret too.
       # bot_checkout_token: ${{ secrets.BOT_CHECKOUT_TOKEN }}
     with:
       bot_repository: shahhenshah/groq-review-bot
