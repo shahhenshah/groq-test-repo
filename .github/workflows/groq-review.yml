@@ -1,0 +1,27 @@
+name: Groq PR Review
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  groq-review:
+    if: ${{ github.event.pull_request.draft == false }}
+    uses: shahhenshah/groq-review-bot/.github/workflows/review.yml@main
+    secrets:
+      groq_api_key: ${{ secrets.GROQ_API_KEY }}
+      # 중앙 groq-review-bot 레포가 private이면 아래 secret도 설정하세요.
+      # bot_checkout_token: ${{ secrets.BOT_CHECKOUT_TOKEN }}
+    with:
+      bot_repository: shahhenshah/groq-review-bot
+      bot_ref: main
+      review_language: ko
+      model: openai/gpt-oss-120b
+      severity_threshold: medium
+      max_comments: 8
+      post_empty_review: true
+      fail_on_error: true
